@@ -305,6 +305,11 @@ tbody tr:hover td{background:#F8FAFC}
 .receipt58{border-radius:6px}
 #receiptModal>div{max-height:94dvh;overflow:auto}
 .modal-actions .btn{flex:1}
+/* popups sit above the phone tab bar (50) and cart drawer (60); messages sit above popups */
+#formModal{z-index:65}
+#receiptModal{z-index:66}
+.toast{z-index:80}
+#receiptModal .modal-actions .btn.outline{background:#fff}
 
 /* ---------- tablet & narrower laptops: cart becomes a drawer ---------- */
 @media screen and (max-width:960px){
@@ -324,7 +329,7 @@ tbody tr:hover td{background:#F8FAFC}
 
 /* ---------- phones ---------- */
 @media screen and (max-width:760px){
-  html,body{overflow-x:hidden}
+  html,body{overflow-x:hidden;overflow-x:clip}   /* clip keeps the top bar sticky; hidden is for old browsers */
   #sidebar{display:none}
   #tabbar{display:flex}
   #appbar{height:calc(var(--appbar-h) + var(--safe-t));padding:var(--safe-t) 12px 0;background:var(--dark-green);color:#fff;border:0;backdrop-filter:none}
@@ -351,6 +356,8 @@ tbody tr:hover td{background:#F8FAFC}
   #formModal{align-items:flex-end;padding:0}
   .formBox{max-width:none;border-radius:18px 18px 0 0;max-height:92dvh;padding:16px 16px calc(16px + var(--safe-b))}
   .formBox table{white-space:normal}
+  /* popup buttons stay pinned at the bottom while the content scrolls */
+  .formBox .modal-actions{position:sticky;bottom:calc(-16px - var(--safe-b));background:#fff;border-top:1px solid var(--border);flex-wrap:wrap;margin:10px -16px calc(-16px - var(--safe-b));padding:10px 16px calc(12px + var(--safe-b))}
   /* tables become stacked cards instead of sideways-scrolling grids */
   table.rt{display:block;border:0;box-shadow:none;background:none;overflow:visible;white-space:normal}
   table.rt thead{display:none}
