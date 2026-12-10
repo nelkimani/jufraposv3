@@ -30,7 +30,7 @@
 <style>
 :root{
   --green:#166534; --dark-green:#14532D; --amber:#F59E0B;
-  --bg:#F8FAFC; --white:#FFFFFF; --dark:#172033;
+  --bg:#F8FAFC; --white:#FFFFFF; --dark:var(--text);
   --gray:#64748B; --border:#E2E8F0; --red:#DC2626;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
@@ -41,7 +41,7 @@ body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;backgrou
 #app{display:flex;min-height:100vh}
 .hidden{display:none!important}
 /* login */
-#loginScreen{display:flex;align-items:center;justify-content:center;min-height:100vh;width:100%;background:linear-gradient(135deg,var(--dark-green),var(--green))}
+#loginScreen{display:flex;align-items:center;justify-content:center;min-height:100vh;width:100%;background:var(--primary)}
 .loginBox{background:var(--white);padding:36px 32px;border-radius:10px;width:320px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .loginBox h1{font-size:20px;margin:0 0 4px;color:var(--dark-green)}
 .loginBox p{color:var(--gray);font-size:13px;margin:0 0 20px}
@@ -50,7 +50,7 @@ body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;backgrou
 .field input,.field select{width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;font-size:14px}
 .btn{background:var(--green);color:#fff;border:none;padding:11px 16px;border-radius:6px;font-size:14px;cursor:pointer;font-weight:600}
 .btn:hover{background:var(--dark-green)}
-.btn.amber{background:var(--amber);color:#172033}
+.btn.amber{background:var(--amber);color:var(--text)}
 .btn.outline{background:transparent;color:var(--green);border:1px solid var(--green)}
 .btn.red{background:var(--red)}
 .btn.block{width:100%}
@@ -130,7 +130,7 @@ th{background:#F1F5F9;font-size:11px;text-transform:uppercase;color:var(--gray)}
   --radius:12px; --shadow:0 1px 2px rgba(15,23,42,.06),0 6px 18px rgba(15,23,42,.06);
 }
 html{scroll-padding-top:calc(var(--appbar-h) + 8px);-webkit-text-size-adjust:100%}
-body{font-size:14px;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;background:#F3F6F4;font-variant-numeric:tabular-nums}
+body{font-size:14px;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;background:var(--bg);font-variant-numeric:tabular-nums}
 #app{min-height:100vh;min-height:100dvh}
 button,select,.nav-item,.tab,.prod-card,.chip{touch-action:manipulation}
 #sidebar,#appbar,#tabbar,.cart-head,.chips,.pay-tabs,.prod-card,.cartbar{-webkit-user-select:none;user-select:none}
@@ -139,7 +139,7 @@ button,select,.nav-item,.tab,.prod-card,.chip{touch-action:manipulation}
 svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* splash */
-#splash{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,var(--dark-green),var(--green));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;transition:opacity .28s ease}
+#splash{position:fixed;inset:0;z-index:200;background:var(--primary);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;transition:opacity .28s ease}
 #splash img{width:84px;height:84px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 #splash b{font-size:20px;letter-spacing:.3px}
 #splash.out{opacity:0;pointer-events:none}
@@ -161,14 +161,14 @@ svg.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-wid
 .icon-btn:hover{background:rgba(15,23,42,.06)}
 .link-btn{background:none;border:0;color:var(--gray);font-size:12px;cursor:pointer;padding:6px 8px;border-radius:6px}
 .link-btn:hover{color:var(--red);background:#FEF2F2}
-.card,.panel{border-radius:var(--radius);box-shadow:var(--shadow);border-color:#E5EAE7}
+.card,.panel{border-radius:var(--radius);box-shadow:var(--shadow);border-color:var(--line)}
 .panel{padding:18px}
 .topbar h1{font-size:21px;letter-spacing:-.2px}
 .shift-chip{font-size:12px;color:var(--green);background:var(--green-100);padding:4px 10px;border-radius:99px;font-weight:600}
 
 /* shell */
 #shell{align-items:flex-start}
-#sidebar{color:#fff;position:sticky;top:0;height:100vh;height:100dvh;width:var(--sb-w);min-height:0;display:flex;flex-direction:column;padding:0;transition:width .2s ease;overflow:hidden;background:linear-gradient(180deg,var(--dark-green),#0F3F22)}
+#sidebar{color:#fff;position:sticky;top:0;height:100vh;height:100dvh;width:var(--sb-w);min-height:0;display:flex;flex-direction:column;padding:0;transition:width .2s ease;overflow:hidden;background:var(--primary)}
 .brand{display:flex;align-items:center;gap:11px;padding:14px 16px;height:var(--appbar-h);border-bottom:1px solid rgba(255,255,255,.12);flex:none}
 .brand img{width:34px;height:34px;border-radius:9px;flex:none}
 .brand-t{display:flex;flex-direction:column;line-height:1.2;white-space:nowrap}
@@ -232,7 +232,7 @@ body.sb-collapsed .brand{justify-content:center;padding:14px 0}
 /* POS */
 .pos-wrap{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:16px;align-items:start;flex-wrap:nowrap}
 .pos-products{min-width:0;flex:none}
-.pos-sticky{position:sticky;top:var(--appbar-h);z-index:5;background:#F3F6F4;padding:6px 0 8px;margin-top:-6px}
+.pos-sticky{position:sticky;top:var(--appbar-h);z-index:5;background:var(--bg);padding:6px 0 8px;margin-top:-6px}
 .search-row{position:relative}
 .search-row svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--gray);pointer-events:none}
 .searchbar{width:100%;padding:12px 14px 12px 42px;margin:0;border-radius:10px;font-size:15px;min-height:46px;background:#fff}
@@ -242,21 +242,21 @@ body.sb-collapsed .brand{justify-content:center;padding:14px 0}
 .chip{flex:none;border:1px solid var(--border);background:#fff;border-radius:99px;padding:6px 13px;font-size:12.5px;font-weight:600;color:#475569;cursor:pointer;font-family:inherit}
 .chip.sel{background:var(--green);border-color:var(--green);color:#fff}
 .prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;max-height:none;overflow:visible;margin-top:8px}
-.prod-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:96px;padding:12px;border-radius:12px;border:1px solid #E5EAE7;background:#fff;text-align:left;font-family:inherit;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:border-color .12s,box-shadow .12s,transform .05s}
+.prod-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:96px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#fff;text-align:left;font-family:inherit;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:border-color .12s,box-shadow .12s,transform .05s}
 .prod-card:hover{border-color:var(--green);box-shadow:var(--shadow)}
 .prod-card:active{transform:scale(.97)}
 .prod-card .pn{font-size:13px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink)}
-.prod-card .inc+.pn{padding-right:26px}
+.prod-card .inc+span .pn{padding-right:26px}
 .prod-card .pp{font-size:15px;font-weight:700;color:var(--green);margin:0}
 .prod-card .ps{font-size:11px;color:var(--gray);display:flex;align-items:center;gap:6px}
 .prod-card.low .ps{color:#B45309;font-weight:600}
 .prod-card.out{opacity:.5;cursor:not-allowed}
 .prod-card.out .ps{color:var(--red);font-weight:600}
-.prod-card .inc{position:absolute;top:8px;right:8px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--amber);color:#172033;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.prod-card .inc{position:absolute;top:8px;right:8px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--amber);color:var(--text);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .prod-more{grid-column:1/-1;padding:12px;border:1px dashed #CBD5E1;border-radius:10px;background:none;color:#475569;font-weight:600;cursor:pointer;font-family:inherit}
 .pos-empty{grid-column:1/-1;padding:30px 10px;text-align:center;color:var(--gray)}
 
-.pos-cart{position:sticky;top:calc(var(--appbar-h) + 14px);display:flex;flex-direction:column;max-height:calc(100vh - var(--appbar-h) - 28px);max-height:calc(100dvh - var(--appbar-h) - 28px);min-width:0;flex:none;padding:0;background:#fff;border:1px solid #E5EAE7;border-radius:14px;box-shadow:var(--shadow);overflow:hidden;height:auto}
+.pos-cart{position:sticky;top:calc(var(--appbar-h) + 14px);display:flex;flex-direction:column;max-height:calc(100vh - var(--appbar-h) - 28px);max-height:calc(100dvh - var(--appbar-h) - 28px);min-width:0;flex:none;padding:0;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;height:auto}
 .cart-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--border);flex:none}
 .cart-head b{font-size:15px}
 .cart-head .cnt{background:var(--green-100);color:var(--green);font-size:12px;font-weight:700;border-radius:99px;padding:1px 9px}
@@ -286,14 +286,14 @@ body.sb-collapsed .brand{justify-content:center;padding:14px 0}
 .cartbar .cb-l{display:flex;flex-direction:column;line-height:1.2;flex:1}
 .cartbar .cb-l small{opacity:.75;font-size:11.5px}
 .cartbar .cb-l b{font-size:17px}
-.cartbar .go{background:var(--amber);color:#172033;font-weight:800;padding:10px 16px;border-radius:10px;font-size:14px}
+.cartbar .go{background:var(--amber);color:var(--text);font-weight:800;padding:10px 16px;border-radius:10px;font-size:14px}
 .cartbar.bump{animation:bump .25s}
 @keyframes bump{50%{transform:scale(1.03)}}
 .cart-scrim{display:none}
 .kbd{font-size:11px;opacity:.7;border:1px solid rgba(0,0,0,.25);border-radius:4px;padding:0 5px;margin-left:8px;font-weight:600}
 
 /* tables */
-table{border:1px solid #E5EAE7;border-radius:var(--radius);box-shadow:var(--shadow)}
+table{border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
 tbody tr:hover td{background:#F8FAFC}
 .ovtabs,.period-tabs{gap:6px}
 .ovtabs button,.period-tabs button{min-height:38px;border-radius:99px}
@@ -362,8 +362,8 @@ tbody tr:hover td{background:#F8FAFC}
   table.rt{display:block;border:0;box-shadow:none;background:none;overflow:visible;white-space:normal}
   table.rt thead{display:none}
   table.rt tbody{display:block}
-  table.rt tr{display:block;background:#fff;border:1px solid #E5EAE7;border-radius:12px;padding:6px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
-  table.rt td{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right;padding:7px 0;border-bottom:1px dashed #EEF2F0;font-size:13.5px}
+  table.rt tr{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
+  table.rt td{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
   table.rt td:last-child{border-bottom:0}
   table.rt td::before{content:attr(data-label);color:var(--gray);font-size:11px;text-transform:uppercase;letter-spacing:.3px;text-align:left;flex:none}
   table.rt td[data-label=""]::before,table.rt td:not([data-label])::before{display:none}
@@ -382,6 +382,57 @@ tbody tr:hover td{background:#F8FAFC}
   #appbar,#tabbar,#sidebar,#splash,#moreSheet,.cartbar,.no-print,.sync-note{display:none!important}
   #receiptModal{backdrop-filter:none}
 }
+
+/* ---------- design tokens: the one place to change the look ---------- */
+:root{
+  --primary:#14532D; --secondary:#166534; --accent:#22C55E; --surface:#FFFFFF; --text:#1E293B;
+  --muted:#64748B; --line:#E2E8F0; --warning:#F59E0B; --danger:#DC2626; --bg:#F8FAFC;
+  /* older names used throughout the app */
+  --dark-green:var(--primary); --green:var(--secondary); --amber:var(--warning); --red:var(--danger);
+  --dark:var(--text); --ink:var(--text); --gray:var(--muted); --border:var(--line); --white:var(--surface);
+  --radius:10px; --shadow:0 1px 2px rgba(15,23,42,.06);
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --fs-sm:12px; --fs-md:14px; --fs-lg:22px;
+}
+.btn.amber.big,.btn.big{background:var(--secondary);color:#fff}
+.btn.big:hover{background:var(--primary)}
+.btn.big .kbd{border-color:rgba(255,255,255,.5)}
+.cartbar .go{background:var(--accent);color:#052E16}
+
+/* ---------- dashboard ---------- */
+.dash-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.dash-head h1{margin:0;font-size:21px}
+.dash-head small{display:block;color:var(--muted);font-size:var(--fs-sm)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:36px;padding:0 13px;border:1px solid var(--line);background:var(--surface);border-radius:99px;font:600 12.5px inherit;font-family:inherit;color:var(--text);cursor:pointer}
+.seg button.sel{background:var(--secondary);border-color:var(--secondary);color:#fff}
+.range-row{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:end;margin-bottom:var(--sp-4)}
+.range-row .field{margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);margin-bottom:var(--sp-3)}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:var(--sp-3) 14px;min-width:0;text-align:left;font-family:inherit;color:var(--text)}
+.kpi .l{font-size:var(--fs-sm);color:var(--muted)}
+.kpi .v{font-size:var(--fs-lg);font-weight:700;margin-top:2px;overflow-wrap:anywhere}
+.kpi .n{font-size:11.5px;color:var(--muted);margin-top:2px}
+.kpi.warn{border-left:3px solid var(--warning)}
+.kpi.bad{border-left:3px solid var(--danger)}
+button.kpi{cursor:pointer}
+.dash-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--sp-3);margin-bottom:var(--sp-3)}
+.dash-grid.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dash-grid>.panel{margin:0;min-width:0}
+.panel h3.ph{margin:0 0 var(--sp-3);font-size:var(--fs-md)}
+.chartbox{position:relative;height:230px}
+.paybar{margin-bottom:var(--sp-3);font-size:13px}
+.paybar div{display:flex;justify-content:space-between;gap:var(--sp-2);margin-bottom:var(--sp-1)}
+.paybar i{display:block;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.paybar i b{display:block;height:100%}
+
+/* ---------- POS filters ---------- */
+.pos-filters{display:flex;gap:var(--sp-3);align-items:center;justify-content:space-between;padding-top:6px;font-size:12.5px;color:var(--muted)}
+.pos-filters label{display:flex;gap:6px;align-items:center;min-height:36px;cursor:pointer}
+.pos-filters input{width:18px;height:18px;accent-color:var(--secondary)}
+.pos-filters select{min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:0 8px;font-family:inherit;color:var(--text)}
+.prod-card .pm{display:block;font-size:11px;color:var(--muted);margin-top:2px;font-weight:400}
+@media screen and (max-width:960px){ .dash-grid,.dash-grid.even{grid-template-columns:minmax(0,1fr)} .panel>table.mini-table{display:table;width:100%} .kpi .v{font-size:18px} }
+@media screen and (max-width:760px){ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)} .kpi .v{font-size:18px} }
 </style>
 <script>
 /*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
@@ -1059,100 +1110,136 @@ function topProductsTable(period, label){
 }
 
 /* ---------- DASHBOARD ---------- */
+let dashPeriod = 'today', dashFrom = '', dashTo = '', salesTrendChart = null;
+const DASH_PERIODS = [['today','Today'],['yesterday','Yesterday'],['7','Last 7 days'],['30','Last 30 days'],['custom','Custom']];
+const dayKey = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function dashRange(){
+  const now = new Date(), start = new Date(now.getFullYear(), now.getMonth(), now.getDate()), end = new Date(start);
+  if(dashPeriod==='yesterday'){ start.setDate(start.getDate()-1); end.setDate(end.getDate()-1); }
+  else if(dashPeriod==='7') start.setDate(start.getDate()-6);
+  else if(dashPeriod==='30') start.setDate(start.getDate()-29);
+  else if(dashPeriod==='custom' && dashFrom && dashTo){ start.setTime(new Date(dashFrom+'T00:00:00')); end.setTime(new Date(dashTo+'T00:00:00')); }
+  end.setHours(23,59,59,999);
+  return {start, end};
+}
+function setDashPeriod(p){
+  if(p==='custom' && !dashFrom){ dashFrom = dashTo = dayKey(new Date()); }
+  dashPeriod = p; renderDashboard(document.getElementById('main'));
+}
+function applyDashRange(){
+  const f = document.getElementById('dashFrom').value, t = document.getElementById('dashTo').value;
+  if(!f || !t){ toast('Select both From and To dates'); return; }
+  if(f>t){ toast('From date must be before To date'); return; }
+  dashFrom = f; dashTo = t; renderDashboard(document.getElementById('main'));
+}
+/* net sales per hour (one day), per day, or per month (long ranges) */
+function dashSeries(sales, rets, start, end){
+  const days = Math.round((end - start)/864e5);
+  const mode = days<=1 ? 'hour' : days<=62 ? 'day' : 'month';
+  const key = d => mode==='hour' ? d.getHours() : mode==='day' ? dayKey(d) : dayKey(d).slice(0,7);
+  const sum = new Map();
+  if(mode==='hour'){
+    const hours = sales.concat(rets).map(x=>new Date(x.date).getHours());
+    for(let h=Math.min(7,...hours); h<=Math.max(19,...hours); h++) sum.set(h,0);
+  } else for(const d=new Date(start); d<=end; d.setDate(d.getDate()+1)) sum.set(key(d),0);
+  sales.forEach(s=>{ const k=key(new Date(s.date)); sum.set(k,(sum.get(k)||0)+s.total); });
+  rets.forEach(r=>{ const k=key(new Date(r.date)); sum.set(k,(sum.get(k)||0)-r.refundTotal); });
+  const label = k => mode==='hour' ? k+':00'
+    : mode==='day' ? new Date(k+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'short'})
+    : new Date(k+'-01T00:00:00').toLocaleDateString(undefined,{month:'short',year:'2-digit'});
+  return {mode, labels:[...sum.keys()].map(label), values:[...sum.values()]};
+}
 function renderDashboard(main){
-  const sales = DB.get('sales',[]);
-  const st = periodStats(salesInPeriod('today'), returnsInPeriod('today'));
-  const cols = collectionsInPeriod('today');
+  const {start, end} = dashRange();
+  const within = x => { const d = new Date(x.date); return d>=start && d<=end; };
+  const allSales = DB.get('sales',[]);
+  const sales = allSales.filter(within), rets = allReturns().filter(within), cols = DB.get('collections',[]).filter(within);
+  const st = periodStats(sales, rets);
+  const units = sales.reduce((a,s)=>a+s.items.reduce((n,i)=>n+i.qty,0),0) - rets.reduce((a,r)=>a+r.items.reduce((n,i)=>n+i.qty,0),0);
   const collected = cols.reduce((a,c)=>a+(c.cash||0)+(c.mpesa||0),0);
-  const products = DB.get('products',[]);
-  const low = products.filter(p=>p.stock<=p.minStock && p.stock>0).length;
-  const out = products.filter(p=>p.stock<=0).length;
+  const products = DB.get('products',[]).filter(p=>p.active!==false);
+  const low = products.filter(p=>p.stock>0 && p.stock<=p.minStock), out = products.filter(p=>p.stock<=0);
+  const atCost = products.reduce((a,p)=>a+Math.max(0,p.stock)*p.buyPrice,0);
+  const atSell = products.reduce((a,p)=>a+Math.max(0,p.stock)*p.sellPrice,0);
   const receivables = DB.get('customers',[]).reduce((a,c)=>a+(c.balance||0),0);
   const payables = DB.get('suppliers',[]).reduce((a,s)=>a+(s.balance||0),0);
+  const unpaidPOs = DB.get('purchases',[]).filter(p=>p.balance>0).length;
   const shift = DB.get('activeShift', null);
-  const recentRets = allReturns().slice(-5).reverse();
+  const top = topProducts(sales, 6, rets);
+  const manager = session.role==='manager';
+  const day = d => d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+  const rangeText = start.toDateString()===end.toDateString() ? day(start) : day(start)+' – '+day(end);
+  const kpi = (label, value, note, cls, go) => `<${go?'button':'div'} class="kpi ${cls||''}"${go?` onclick="nav('${go}')"`:''}><div class="l">${label}</div><div class="v">${value}</div>${note?`<div class="n">${note}</div>`:''}</${go?'button':'div'}>`;
+  const net = [['Cash',st.cash,'var(--secondary)'],['M-Pesa',st.mpesa,'var(--accent)'],['On account',st.credit,'var(--warning)']];
+  const payTotal = net.reduce((a,p)=>a+Math.max(0,p[1]),0);
+  const restock = out.concat(low.slice().sort((a,b)=>a.stock-b.stock));
+  const series = dashSeries(sales, rets, start, end);
+  const empty = (n,t) => `<tr><td colspan=${n}>${t}</td></tr>`;
   main.innerHTML = `
-    <div class="topbar"><h1>Dashboard</h1></div>
-    <div class="cards">
-      <div class="card"><div class="label">Today's Net Sales</div><div class="value">${fmt(st.net)}</div></div>
-      <div class="card"><div class="label">Transactions</div><div class="value">${st.count}</div></div>
-      <div class="card"><div class="label">Cash (net of refunds)</div><div class="value">${fmt(st.cash)}</div></div>
-      <div class="card"><div class="label">M-Pesa (net of refunds)</div><div class="value">${fmt(st.mpesa)}</div></div>
-      <div class="card"><div class="label">Credit (net of returns)</div><div class="value">${fmt(st.credit)}</div></div>
-      <div class="card ${st.retCount?'warn':''}"><div class="label">Returns Today (${st.retCount})</div><div class="value">${fmt(st.retValue)}</div></div>
-      <div class="card"><div class="label">Debt Payments Received</div><div class="value">${fmt(collected)}</div></div>
-      ${session.role==='manager'?`<div class="card"><div class="label">Gross Profit Today</div><div class="value">${fmt(st.profit)}</div></div>`:''}
-      <div class="card ${low||out?'warn':''}"><div class="label">Low / Out of Stock</div><div class="value">${low} / ${out}</div></div>
-      <div class="card"><div class="label">Outstanding Receivables</div><div class="value">${fmt(receivables)}</div></div>
-      ${session.role==='manager'?`<div class="card ${payables>0?'warn':''}"><div class="label">Payable to Suppliers</div><div class="value">${fmt(payables)}</div></div>`:''}
-      <div class="card"><div class="label">Active Shift</div><div class="value" style="font-size:14px">${shift? shift.cashier+' — open':'None'}</div></div>
+    <div class="dash-head"><div><h1>Dashboard</h1><small>${rangeText}</small></div>
+      <div class="seg" role="group" aria-label="Date range">${DASH_PERIODS.map(([v,l])=>`<button class="${dashPeriod===v?'sel':''}" aria-pressed="${dashPeriod===v}" onclick="setDashPeriod('${v}')">${l}</button>`).join('')}</div></div>
+    ${dashPeriod==='custom'?`<div class="range-row"><div class="field"><label for="dashFrom">From</label><input type="date" id="dashFrom" value="${dashFrom}"></div><div class="field"><label for="dashTo">To</label><input type="date" id="dashTo" value="${dashTo}"></div><button class="btn" onclick="applyDashRange()">Apply</button></div>`:''}
+    <div class="kpis">
+      ${kpi('Total sales', fmt(st.net), st.retCount?`after ${fmt(st.retValue)} returned (${st.retCount})`:'no returns')}
+      ${kpi('Transactions', st.count, st.count?`average ${fmt(Math.round(st.gross/st.count))}`:'')}
+      ${manager?kpi('Gross profit', fmt(st.profit), st.net>0?`${Math.round(st.profit/st.net*100)}% of sales`:''):''}
+      ${kpi('Products sold', Math.round(units*1000)/1000, 'units, after returns')}
     </div>
-    <div class="panel">
-      <h3 style="margin-top:0">Sales Trend & Payment Mix</h3>
-      <div style="display:grid;grid-template-columns:2fr 1fr;gap:16px">
-        <div style="position:relative;height:220px"><canvas id="salesTrendChart"></canvas></div>
-        <div style="position:relative;height:220px"><canvas id="payMixChart"></canvas></div>
+    <div class="kpis">
+      ${kpi('Low stock', low.length, 'at or below minimum', low.length?'warn':'', manager?'inventory':'')}
+      ${kpi('Out of stock', out.length, 'cannot be sold', out.length?'bad':'', manager?'inventory':'')}
+      ${manager?kpi('Stock value', fmt(atCost), `${fmt(atSell)} at selling price`):''}
+      ${manager?kpi('Owed to suppliers', fmt(payables), `${unpaidPOs} unpaid purchase${unpaidPOs===1?'':'s'}`, payables>0?'warn':'', 'purchases'):''}
+    </div>
+    <div class="dash-grid">
+      <div class="panel"><h3 class="ph">Sales by ${series.mode}</h3><div class="chartbox"><canvas id="salesTrendChart" aria-label="Sales chart" role="img"></canvas></div></div>
+      <div class="panel"><h3 class="ph">Payment methods</h3>
+        ${net.map(([l,v,c])=>`<div class="paybar"><div><span>${l}</span><b>${fmt(v)}</b></div><i><b style="width:${payTotal?Math.round(Math.max(0,v)/payTotal*100):0}%;background:${c}"></b></i></div>`).join('')}
+        <div class="sumbox"><div><span>Debt payments received</span><b>${fmt(collected)}</b></div><div><span>Customers owe now</span><b>${fmt(receivables)}</b></div><div><span>Shift</span><b>${shift? esc(shift.cashier)+' · open':'None open'}</b></div></div>
       </div>
     </div>
-    <div class="panel">
-      <h3 style="margin-top:0">Fast-Moving Products</h3>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
-        ${topProductsTable('today','Top Today')}
-        ${topProductsTable('week','Top This Week')}
-        ${topProductsTable('month','Top This Month')}
-      </div>
+    <div class="dash-grid even">
+      <div class="panel"><h3 class="ph">Best-selling products</h3>
+        <table class="mini-table"><thead><tr><th>Product</th><th>Qty</th><th>Revenue</th></tr></thead><tbody>
+        ${top.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.qty}</td><td>${fmt(r.revenue)}</td></tr>`).join('')||empty(3,'No sales in this period')}
+        </tbody></table></div>
+      <div class="panel"><h3 class="ph">Needs restocking</h3>
+        <table class="mini-table"><thead><tr><th>Product</th><th>In stock</th><th>Minimum</th></tr></thead><tbody>
+        ${restock.slice(0,6).map(p=>`<tr><td>${esc(p.name)}</td><td><span class="badge ${p.stock<=0?'bad':'warn'}">${p.stock<=0?'Out':p.stock+' '+esc(p.unit||'')}</span></td><td>${p.minStock}</td></tr>`).join('')||empty(3,'Everything is above minimum')}
+        </tbody></table>${restock.length>6?`<div class="ovempty">and ${restock.length-6} more</div>`:''}</div>
     </div>
-    <div class="panel">
-      <h3 style="margin-top:0">Recent Transactions</h3>
-      <table><thead><tr><th>Receipt</th><th>Time</th><th>Payment</th><th>Total</th></tr></thead><tbody>
-      ${sales.slice(-8).reverse().map(s=>`<tr><td>${s.id}</td><td>${new Date(s.date).toLocaleTimeString()}</td><td>${methodLabel(s)}</td><td>${fmt(s.total)}</td></tr>`).join('')||'<tr><td colspan=4>No sales yet</td></tr>'}
-      </tbody></table>
-    </div>
-    <div class="panel">
-      <h3 style="margin-top:0">Recent Returns</h3>
-      <table><thead><tr><th>Return</th><th>Receipt</th><th>Time</th><th>Value</th><th>Reason</th><th>By</th></tr></thead><tbody>
-      ${recentRets.map(r=>`<tr><td>${r.id}</td><td>${r.saleId}</td><td>${new Date(r.date).toLocaleString()}</td><td>${fmt(r.refundTotal)}</td><td>${esc(r.reason)}</td><td>${esc(r.cashier)}</td></tr>`).join('')||'<tr><td colspan=6>No returns yet</td></tr>'}
-      </tbody></table>
-    </div>`;
-  renderDashboardCharts(st.cash, st.mpesa, st.credit);
+    <div class="panel"><h3 class="ph">Recent transactions</h3>
+      <table><thead><tr><th>Receipt</th><th>Date</th><th>Customer</th><th>Payment</th><th>Total</th></tr></thead><tbody>
+      ${sales.slice(-8).reverse().map(x=>`<tr><td>${esc(x.id)}</td><td>${new Date(x.date).toLocaleString()}</td><td>${esc(x.customer)}</td><td>${methodLabel(x)}</td><td>${fmt(x.total)}</td></tr>`).join('')||empty(5,'No sales in this period')}
+      </tbody></table></div>
+    ${rets.length?`<div class="panel"><h3 class="ph">Returns</h3>
+      <table><thead><tr><th>Return</th><th>Receipt</th><th>Date</th><th>Value</th><th>Reason</th><th>By</th></tr></thead><tbody>
+      ${rets.slice(-5).reverse().map(r=>`<tr><td>${esc(r.id)}</td><td>${esc(r.saleId)}</td><td>${new Date(r.date).toLocaleString()}</td><td>${fmt(r.refundTotal)}</td><td>${esc(r.reason)}</td><td>${esc(r.cashier)}</td></tr>`).join('')}
+      </tbody></table></div>`:''}`;
+  renderDashboardChart(series);
 }
-let salesTrendChart=null, payMixChart=null;
-function renderDashboardCharts(cash, mpesa, credit){
-  if(typeof Chart === 'undefined'){
-    document.getElementById('salesTrendChart').parentElement.innerHTML = '<p style="color:var(--gray);font-size:12px">Charts could not be loaded.</p>';
-    return;
-  }
-  const sales = DB.get('sales',[]);
-  const days=[], totals=[];
-  for(let i=6;i>=0;i--){
-    const d = new Date(); d.setDate(d.getDate()-i);
-    days.push(d.toLocaleDateString(undefined,{weekday:'short'}));
-    const dayTotal = sales.filter(s=>new Date(s.date).toDateString()===d.toDateString()).reduce((a,s)=>a+s.total,0)
-      - allReturns().filter(r=>new Date(r.date).toDateString()===d.toDateString()).reduce((a,r)=>a+r.refundTotal,0);
-    totals.push(dayTotal);
-  }
+function renderDashboardChart(series){
+  const el = document.getElementById('salesTrendChart');
+  if(typeof Chart === 'undefined'){ el.parentElement.innerHTML = '<p class="ovempty">Chart could not be loaded.</p>'; return; }
   if(salesTrendChart) salesTrendChart.destroy();
-  salesTrendChart = new Chart(document.getElementById('salesTrendChart'), {
-    type:'line',
-    data:{labels:days, datasets:[{label:'Sales (KES)', data:totals, borderColor:'#166534', backgroundColor:'rgba(22,101,52,.12)', fill:true, tension:.3}]},
-    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}, title:{display:true, text:'Last 7 Days'}}}
-  });
-  if(payMixChart) payMixChart.destroy();
-  payMixChart = new Chart(document.getElementById('payMixChart'), {
-    type:'doughnut',
-    data:{labels:['Cash','M-Pesa','Credit'], datasets:[{data:[Math.max(0,cash),Math.max(0,mpesa),Math.max(0,credit)], backgroundColor:['#166534','#F59E0B','#DC2626']}]},
-    options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom', labels:{boxWidth:10, font:{size:11}}}, title:{display:true, text:"Today's Payment Mix"}}}
+  salesTrendChart = new Chart(el, {
+    type:'bar',
+    data:{labels:series.labels, datasets:[{label:'Net sales (KES)', data:series.values, backgroundColor:'#166534', borderRadius:4, maxBarThickness:36}]},
+    options:{responsive:true, maintainAspectRatio:false, animation:false,
+      plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>fmt(c.parsed.y)}}},
+      scales:{x:{grid:{display:false}, ticks:{maxRotation:0, autoSkip:true}}, y:{beginAtZero:true, suggestedMax:100, ticks:{precision:0}}}}
   });
 }
 
 /* ---------- POS ---------- */
 /* POS screen — layout only. Totals, stock checks, payment legs and checkout() are unchanged. */
-let posProducts = [], posCat = 'All', posLimit = 60, posSearchTimer = null;
+let posProducts = [], posCat = 'All', posLimit = 60, posSearchTimer = null, posInStock = false, posSort = '', posSold = {};
 function renderPOS(main){
   const shift = DB.get('activeShift', null);
   if(!shift){ main.innerHTML = `<div class="topbar"><h1>POS / Sale</h1></div><div class="panel">You must start a shift before making sales. <button class="btn" style="margin-left:8px" onclick="nav('shift')">Go to Shift</button></div>`; return; }
   posProducts = DB.get('products',[]).filter(p=>p.active);
   posCat = 'All'; posLimit = 60;
+  posSold = {}; DB.get('sales',[]).forEach(s=>s.items.forEach(i=>{ posSold[i.id]=(posSold[i.id]||0)+i.qty; }));
   const customers = DB.get('customers',[]);
   const cats = ['All'].concat([...new Set(posProducts.map(p=>p.category).filter(Boolean))]);
   main.innerHTML = `
@@ -1161,9 +1248,11 @@ function renderPOS(main){
     <section class="pos-products">
       <div class="pos-sticky">
         <div class="search-row"><svg class="ic"><use href="#i-search"/></svg>
-          <input class="searchbar" id="posSearch" placeholder="Search name, SKU — or scan a barcode" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" oninput="onPosSearch()" onkeydown="posSearchKey(event)">
+          <input class="searchbar" id="posSearch" placeholder="Search name, category, brand — or scan" aria-label="Search by name, category, brand, SKU or barcode" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" oninput="onPosSearch()" onkeydown="posSearchKey(event)">
           <span class="kbd-hint">/</span></div>
         <div class="chips" id="posChips">${cats.map(c=>`<button class="chip${c==='All'?' sel':''}" data-cat="${esc(c)}" onclick="setPosCat(this)">${esc(c)}</button>`).join('')}</div>
+        <div class="pos-filters"><label><input type="checkbox" ${posInStock?'checked':''} onchange="posInStock=this.checked;posLimit=60;renderProdGrid()"> In stock only</label>
+          <select aria-label="Sort products" onchange="posSort=this.value;posLimit=60;renderProdGrid()">${[['','Default order'],['sold','Best sellers'],['name','Name A–Z'],['low','Price: low to high'],['high','Price: high to low']].map(o=>`<option value="${o[0]}"${posSort===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div>
       </div>
       <div class="prod-grid" id="prodGrid"></div>
     </section>
@@ -1189,7 +1278,7 @@ function renderPOS(main){
         <div class="totals-row"><span>Subtotal</span><span id="tSub">KES 0</span></div>
         <div class="totals-row"><span>Discount</span><span id="tDisc">KES 0</span></div>
         <div class="totals-row grand"><span>Total</span><span id="tTotal">KES 0</span></div>
-        <button class="btn amber block big" onclick="checkout()">Complete Sale<span class="kbd">F9</span></button>
+        <button class="btn block big" onclick="checkout()">Complete Sale<span class="kbd">F9</span></button>
       </div>
     </section>
     <div class="cart-scrim" onclick="toggleCart(false)"></div>
@@ -1208,9 +1297,15 @@ function setPosCat(btn){
   renderProdGrid();
 }
 function posMatches(){
-  const q = (document.getElementById('posSearch')?.value||'').trim().toLowerCase();
-  return posProducts.filter(p=>(posCat==='All' || p.category===posCat) &&
-    (!q || (p.name||'').toLowerCase().includes(q) || (p.sku||'').toLowerCase().includes(q) || (p.barcode||'').toLowerCase().includes(q)));
+  const words = (document.getElementById('posSearch')?.value||'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const list = posProducts.filter(p=>{
+    if(posCat!=='All' && p.category!==posCat) return false;
+    if(posInStock && p.stock<=0) return false;
+    const text = [p.name, p.category, p.brand, p.sku, p.barcode].join(' ').toLowerCase();
+    return words.every(w=>text.includes(w));
+  });
+  const by = {sold:(a,b)=>(posSold[b.id]||0)-(posSold[a.id]||0), name:(a,b)=>String(a.name).localeCompare(String(b.name)), low:(a,b)=>a.sellPrice-b.sellPrice, high:(a,b)=>b.sellPrice-a.sellPrice}[posSort];
+  return by ? list.sort(by) : list;
 }
 /* Enter in the search box: a scanner types the code then sends Enter. Exact barcode/SKU (or a single match) goes straight into the cart. */
 function posSearchKey(e){
@@ -1231,7 +1326,7 @@ function renderProdGrid(){
     const out = p.stock<=0, low = !out && p.stock<=(p.minStock||0);
     return `<button class="prod-card${out?' out':''}${low?' low':''}" onclick="addToCart('${esc(p.id)}');posRefocus()"${out?' aria-disabled="true"':''}>
       ${inCart[p.id]?`<span class="inc">${inCart[p.id]}</span>`:''}
-      <span class="pn">${esc(p.name)}</span>
+      <span><span class="pn">${esc(p.name)}</span><span class="pm">${esc([p.brand,p.category].filter(Boolean).join(' · '))}</span></span>
       <span><span class="pp">${fmt(p.sellPrice)}</span><span class="ps">${out?'Out of stock':(p.stock+' '+esc(p.unit||'')+(low?' · low':' in stock'))}</span></span></button>`;
   }).join('') + (all.length>shown.length ? `<button class="prod-more" onclick="posLimit+=60;renderProdGrid()">Show more (${all.length-shown.length} left)</button>` : '')
     || '<div class="pos-empty">No products found.</div>';
@@ -1263,7 +1358,7 @@ function renderCart(){
     <button class="ci-x" onclick="changeQty('${esc(i.id)}',${-i.qty})" aria-label="Remove ${esc(i.name)}">✕</button><span class="ci-line">${fmt(i.sellPrice*i.qty)}</span></div>
   `).join('') || '<div class="cart-empty">Cart is empty.<br>Tap a product or scan a barcode.</div>';
   const sub = cart.reduce((a,i)=>a+i.sellPrice*i.qty,0);
-  const discount = Math.min(sub, parseFloat(document.getElementById('posDiscount')?.value)||0);
+  const discount = Math.max(0, Math.min(sub, parseFloat(document.getElementById('posDiscount')?.value)||0));
   document.getElementById('tSub').textContent = fmt(sub);
   document.getElementById('tDisc').textContent = fmt(discount);
   document.getElementById('tTotal').textContent = fmt(sub-discount);
@@ -1277,7 +1372,7 @@ function renderCart(){
   if(payDiv && payMethod==='split') updateSplit();
 }
 function getSubtotal(){ return cart.reduce((a,i)=>a+i.sellPrice*i.qty,0); }
-function getDiscount(){ return Math.min(getSubtotal(), parseFloat(document.getElementById('posDiscount')?.value)||0); }
+function getDiscount(){ return Math.max(0, Math.min(getSubtotal(), parseFloat(document.getElementById('posDiscount')?.value)||0)); }
 function getGrandTotal(){ return getSubtotal()-getDiscount(); }
 function setPay(m, btn){
   payMethod = m;
@@ -1584,7 +1679,7 @@ function renderInventory(main){
   ${products.map(p=>{
     const status = p.stock<=0?'<span class="badge bad">Out</span>':p.stock<=p.minStock?'<span class="badge warn">Low</span>':'<span class="badge ok">OK</span>';
     return `<tr><td>${p.name}</td><td>${p.category}</td><td>${p.stock} ${p.unit}</td><td>${p.minStock}</td><td>${fmt(p.buyPrice)}</td><td>${fmt(p.sellPrice)}</td><td>${fmt(p.stock*p.buyPrice)}</td><td>${status}</td>
-    <td><button class="btn outline" style="padding:4px 8px;font-size:11px" onclick="adjustStock('${p.id}')">Adjust</button></td></tr>`;
+    <td><button class="btn outline" style="padding:4px 8px;font-size:11px" onclick="adjustStock('${p.id}')">Adjust</button> <button class="btn outline" style="padding:4px 8px;font-size:11px" onclick="setBrand('${p.id}')">Brand</button></td></tr>`;
   }).join('')}
   </tbody></table>`;
 }
@@ -1592,15 +1687,23 @@ function addProductPrompt(){
   if(!session || session.role!=='manager'){ toast('Only the manager can add products'); return; }
   const name = prompt('Product name:'); if(!name) return;
   const category = prompt('Category (e.g. '+CATS.join(', ')+'):','Farm Supplies');
+  const brand = (prompt('Brand or manufacturer (optional):','')||'').trim();
   const unit = prompt('Unit (Piece/Bottle/Bag/Kg/Litre...):','Piece');
   const buyPrice = parseFloat(prompt('Buying price (KES):','0'))||0;
   const sellPrice = parseFloat(prompt('Selling price (KES):','0'))||0;
   const stock = parseFloat(prompt('Opening stock:','0'))||0;
   const minStock = parseFloat(prompt('Minimum stock level:','5'))||0;
   const products = DB.get('products',[]);
-  products.push({id:'P'+Date.now(), name, sku:'SKU'+Date.now(), barcode:'BC'+Date.now(), category, unit, buyPrice, sellPrice, stock, minStock, active:true});
+  products.push({id:'P'+Date.now(), name, sku:'SKU'+Date.now(), barcode:'BC'+Date.now(), category, brand, unit, buyPrice, sellPrice, stock, minStock, active:true});
   DB.set('products', products);
   toast('Product added'); renderInventory(document.getElementById('main'));
+}
+function setBrand(id){
+  if(!session || session.role!=='manager'){ toast('Only the manager can edit products'); return; }
+  const products = DB.get('products',[]), p = products.find(x=>x.id===id); if(!p) return;
+  const brand = prompt('Brand or manufacturer for "'+p.name+'":', p.brand||''); if(brand===null) return;
+  p.brand = brand.trim(); DB.set('products', products);
+  toast('Brand saved'); renderInventory(document.getElementById('main'));
 }
 function adjustStock(id){
   if(!session || session.role!=='manager'){ toast('Only the manager can change stock'); return; }
