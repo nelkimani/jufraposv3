@@ -6,8 +6,9 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#166534",
-  "theme_color": "#166534",
+  "background_color": "#14532D",
+  "theme_color": "#14532D",
+  "shortcuts": [{"name": "New sale", "url": "./?view=pos", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}],
   "icons": [
     {
       "src": "icon-192.png",
