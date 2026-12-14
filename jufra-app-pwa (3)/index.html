@@ -848,6 +848,49 @@ function stockBadge(p){
   return '<span class="badge ok">In stock</span>';
 }
 
+/* ---------- LOOSE SALES (open a bag, sell by the kg) ----------
+   A product with a pack size and a loose price also appears on the till as "<name> (loose)". Its stock is looseStock,
+   filled by opening whole packs; the pack stock itself always stays a whole number. */
+const LOOSE = ':L';
+function looseOf(p){
+  return {id:p.id+LOOSE, baseId:p.id, loose:true, name:p.name+' (loose)', category:p.category, brand:p.brand, sku:p.sku, barcode:'',
+    unit:p.looseUnit||'Kg', sellPrice:p.loosePrice, buyPrice:round2(p.buyPrice/p.packSize), stock:p.looseStock||0, minStock:0, active:p.active, vatable:p.vatable};
+}
+function sellableProducts(){
+  const out = [];
+  DB.get('products',[]).forEach(p=>{ out.push(p); if(p.packSize>0 && p.loosePrice>0) out.push(looseOf(p)); });
+  return out;
+}
+const sellable = id => sellableProducts().find(p=>p.id===id);
+function openBag(id, after){
+  const p = DB.get('products',[]).find(x=>x.id===id); if(!p || !(p.packSize>0)) return;
+  const lu = p.looseUnit||'Kg', pk = String(p.unit||'pack').toLowerCase();
+  if(p.stock<1){ toast('No full '+pk+' in stock to open','bad'); return; }
+  formDialog({title:'Open a '+pk+' for loose sale', sub:p.name+' · '+p.stock+' '+p.unit+' in stock · '+(p.looseStock||0)+' '+lu+' loose now', submit:'Open', cols:1, fields:[
+    {id:'n', label:'How many to open (each gives '+p.packSize+' '+lu+')', type:'number', min:1, value:1, required:true}
+  ], onSubmit:v=>{
+    const n = Math.floor(v.n), list = DB.get('products',[]), x = list.find(y=>y.id===id);
+    if(!(n>=1) || n>x.stock) return 'You have '+x.stock+' '+x.unit+' in stock';
+    const added = round2(n*x.packSize);
+    const ok = DB.atomic(()=>{
+      x.stock = round2(x.stock-n); x.looseStock = round2((x.looseStock||0)+added); DB.set('products', list);
+      recordAdjustment(x, -n, 'Opened for loose sale', '+'+added+' '+lu+' loose');
+    });
+    if(!ok) return 'Could not save. This device may be out of storage.';
+    logActivity('Opened for loose sale', x.name+' × '+n+' = '+added+' '+lu);
+    closeFormModal(); toast(n+' opened: '+added+' '+lu+' ready to sell','ok');
+    if(typeof currentView!=='undefined' && currentView==='pos' && document.getElementById('prodGrid')) posProducts = sellableProducts().filter(q=>q.active);
+    if(after) after(); else nav(currentView);
+  }});
+}
+function openBagPicker(){
+  const list = DB.get('products',[]).filter(p=>p.active!==false && p.packSize>0 && p.stock>=1);
+  if(!list.length){ toast('No packs in stock that can be sold loose','warn'); return; }
+  formDialog({title:'Open a bag', sub:'Choose the product to open.', submit:'Next', cols:1, fields:[
+    {id:'pid', label:'Product', type:'select', options:list.map(p=>[p.id,p.name+' ('+p.stock+' '+p.unit+')'])}
+  ], onSubmit:v=>{ closeFormModal(); openBag(v.pid); }});
+}
+
 /* ---------- DATA LAYER (localStorage-backed, IndexedDB-ready abstraction) ---------- */
 const DB = {
   get(key, fallback){ const v = localStorage.getItem('jufra_'+key); return v ? JSON.parse(v) : fallback; },
@@ -1282,7 +1325,7 @@ function renderDashboard(main){
   const products = DB.get('products',[]).filter(p=>p.active!==false);
   const low = products.filter(p=>p.stock<=p.minStock && p.stock>0);
   const out = products.filter(p=>p.stock<=0);
-  const stockCost = products.reduce((a,p)=>a+Math.max(0,p.stock)*p.buyPrice,0), stockRetail = products.reduce((a,p)=>a+Math.max(0,p.stock)*p.sellPrice,0);
+  const stockCost = products.reduce((a,p)=>a+Math.max(0,p.stock)*p.buyPrice+(p.packSize>0?(p.looseStock||0)*p.buyPrice/p.packSize:0),0), stockRetail = products.reduce((a,p)=>a+Math.max(0,p.stock)*p.sellPrice+(p.looseStock||0)*(p.loosePrice||0),0);
   const receivables = DB.get('customers',[]).reduce((a,c)=>a+(c.balance||0),0);
   const payables = DB.get('suppliers',[]).reduce((a,s)=>a+(s.balance||0),0);
   const orders = DB.get('orders',[]).filter(o=>o.status==='Pending');
@@ -1377,7 +1420,7 @@ function renderPOS(main){
     main.innerHTML = pageHead('Point of Sale') + `<div class="panel">${emptyState('shift','Start a shift to begin selling','Enter the opening cash once, then sell.', `<button class="btn big" onclick="nav('shift')">Start shift</button>`)}</div>`;
     return;
   }
-  posProducts = DB.get('products',[]).filter(p=>p.active);
+  posProducts = sellableProducts().filter(p=>p.active);
   posCat = 'All'; posLimit = 60; rankProducts();
   const draft = loadDraft();
   if(draft && !cart.length) cart = draft.cart;
@@ -1391,7 +1434,7 @@ function renderPOS(main){
         <div class="search-row">${icon('search')}
           <input class="searchbar" id="posSearch" aria-label="Search products or scan a barcode" placeholder="Search name, brand, code — or scan" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" oninput="onPosSearch()" onkeydown="posSearchKey(event)">
           <span class="kbd-hint">/</span></div>
-        <div class="chips" id="posChips">${cats.map(c=>`<button class="chip${c==='All'?' sel':''}" data-cat="${esc(c)}" onclick="setPosCat(this)">${esc(c)}</button>`).join('')}</div>
+        <div class="chips" id="posChips">${cats.map(c=>`<button class="chip${c==='All'?' sel':''}" data-cat="${esc(c)}" onclick="setPosCat(this)">${esc(c)}</button>`).join('')}${posProducts.some(p=>p.baseId)?'<button class="chip" onclick="openBagPicker()">Open a bag</button>':''}</div>
       </div>
       <div class="prod-grid" id="prodGrid"></div>
     </section>
@@ -1476,9 +1519,10 @@ function renderProdGrid(){
   const all = posMatches(), shown = all.slice(0, posLimit);
   if(!shown.length){ grid.innerHTML = emptyState('search','No products found','Try a shorter name, or scan the barcode.'); return; }
   const inCart = {}; cart.forEach(i=>{ inCart[i.id]=i.qty; });
+  const baseStock = {}; DB.get('products',[]).forEach(b=>{ baseStock[b.id]=b.stock; });
   grid.innerHTML = shown.map(p=>{
-    const out = p.stock<=0, low = !out && p.stock<=(p.minStock||0), expired = !out && expiredQty(p)>0;
-    const status = out ? 'Out of stock' : expired ? 'Check expiry' : (low?'Low · ':'')+p.stock+' left';
+    const canOpen = p.loose && p.stock<=0 && (baseStock[p.baseId]||0)>=1, out = p.stock<=0 && !canOpen, low = !out && !canOpen && p.stock<=(p.minStock||0), expired = !out && expiredQty(p)>0;
+    const status = canOpen ? 'Tap to open a bag' : out ? 'Out of stock' : expired ? 'Check expiry' : (low?'Low · ':'')+p.stock+' left';
     return `<button class="prod-card${out?' out':''}${low||expired?' low':''}" onclick="addToCart('${esc(p.id)}');posRefocus()"${out?' aria-disabled="true"':''}>
       <span class="pc-top"><span class="pc-ic">${icon(CAT_ICONS[p.category]||'inventory')}</span>${inCart[p.id]?`<span class="inc" aria-label="${inCart[p.id]} in cart">${inCart[p.id]}</span>`:''}</span>
       <span class="pn">${esc(p.name)}</span>
@@ -1487,13 +1531,17 @@ function renderProdGrid(){
   }).join('') + (all.length>shown.length ? `<button class="prod-more" onclick="posLimit+=60;renderProdGrid()">Show more (${all.length-shown.length} left)</button>` : '');
 }
 function addToCart(id){
-  const p = DB.get('products',[]).find(x=>x.id===id);
+  const p = sellable(id);
+  if(p && p.loose && p.stock<=0){
+    const b = DB.get('products',[]).find(x=>x.id===p.baseId);
+    if(b && b.stock>=1){ openBag(b.id, ()=>addToCart(id)); return; }
+  }
   if(!p || p.stock<=0){ toast('Out of stock','bad'); return; }
   const item = cart.find(i=>i.id===id);
   if(item){
     if(item.qty>=p.stock){ toast('Only '+p.stock+' '+(p.unit||'')+' in stock','warn'); return; }
     item.qty = round2(Math.min(p.stock, item.qty+1));
-  } else cart.push({id:p.id, name:p.name, sellPrice:p.sellPrice, buyPrice:p.buyPrice, qty:Math.min(1,p.stock), stock:p.stock, unit:p.unit||'', vatable:!!p.vatable});
+  } else cart.push({id:p.id, name:p.name, sellPrice:p.sellPrice, buyPrice:p.buyPrice, qty:Math.min(1,p.stock), stock:p.stock, unit:p.unit||'', vatable:!!p.vatable, baseId:p.baseId, loose:!!p.loose});
   if(expiredQty(p)>0) toast(p.name+': some stock is past its expiry date. Check the pack.','warn');
   renderCart();
   const bar = document.getElementById('cartBar'); if(bar){ bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump'); }
@@ -1696,7 +1744,7 @@ function checkout(){
   if(creditLeg && (customer.balance||0) + creditLeg.amount > customer.creditLimit){ toast('Exceeds customer credit limit ('+fmt(customer.creditLimit)+')','bad'); return; }
   /* the shelf may have changed since the items were added */
   const products = DB.get('products',[]);
-  const short = cart.find(ci=>{ const p = products.find(x=>x.id===ci.id); return !p || ci.qty>p.stock; });
+  const short = cart.find(ci=>{ const p = sellable(ci.id); return !p || ci.qty>p.stock; });
   if(short){ toast('Not enough stock left for '+short.name,'bad'); return; }
   const sales = DB.get('sales',[]);
   const mp = legs.find(l=>l.method==='mpesa');
@@ -1720,7 +1768,7 @@ function checkout(){
       DB.set('customers', customers);
     }
     sales.push(sale); DB.set('sales', sales);
-    cart.forEach(ci=>{ const p = products.find(x=>x.id===ci.id); if(p) p.stock = round2(p.stock-ci.qty); });
+    cart.forEach(ci=>{ const p = products.find(x=>x.id===(ci.baseId||ci.id)); if(!p) return; if(ci.baseId) p.looseStock = round2((p.looseStock||0)-ci.qty); else p.stock = round2(p.stock-ci.qty); });
     DB.set('products', products);
     const shift = DB.get('activeShift'); shift.sales.push(sale); DB.set('activeShift', shift);
   });
@@ -1897,7 +1945,7 @@ function processReturn(saleId){
     refundTotal:c.refundTotal, refund:{credit:c.creditReduce, mpesa:mp, cash}, mpesaRef, invoiceId:c.inv?c.inv.id:null};
   // put resellable goods back on the shelf
   const products = DB.get('products',[]);
-  ret.items.forEach(i=>{ if(i.restock){ const p=products.find(x=>x.id===i.id); if(p) p.stock += i.qty; } });
+  ret.items.forEach(i=>{ if(!i.restock) return; const loose=String(i.id).endsWith(':L'); const p=products.find(x=>x.id===(loose?String(i.id).slice(0,-2):i.id)); if(!p) return; if(loose) p.looseStock=Math.round(((p.looseStock||0)+i.qty)*100)/100; else p.stock += i.qty; });
   DB.set('products', products);
   // goods that offset an unpaid balance reduce the invoice (and so the customer's balance)
   if(c.inv){
@@ -1962,9 +2010,9 @@ function buildProductTable(){
       const margin = p.sellPrice>0 ? Math.round((p.sellPrice-p.buyPrice)/p.sellPrice*100) : 0;
       const next = batchesLeft(p).find(b=>b.expiry);
       return `<tr><td><div><b>${esc(p.name)}</b><div class="sub">${[p.brand, p.sku, sup&&sup.name, next&&('expires '+day(next.expiry+'T00:00:00'))].filter(Boolean).map(esc).join(' · ')}</div></div></td>
-      <td>${esc(p.category)}</td><td class="num">${p.stock} ${esc(p.unit)}</td><td class="num">${p.minStock}</td><td class="num">${fmt(p.buyPrice)}</td><td class="num">${fmt(p.sellPrice)}</td>
+      <td>${esc(p.category)}</td><td class="num">${p.stock} ${esc(p.unit)}${p.packSize>0?`<div class="sub">+ ${p.looseStock||0} ${esc(p.looseUnit||'Kg')} loose</div>`:''}</td><td class="num">${p.minStock}</td><td class="num">${fmt(p.buyPrice)}</td><td class="num">${fmt(p.sellPrice)}</td>
       <td class="num ${margin<=0?'t-bad':''}">${margin}%</td><td>${stockBadge(p)}</td>
-      <td class="nowrap"><button class="btn outline sm" onclick="editProduct('${esc(p.id)}')">Edit</button> <button class="btn ghost sm" onclick="adjustStock('${esc(p.id)}')">Adjust</button></td></tr>`;
+      <td class="nowrap"><button class="btn outline sm" onclick="editProduct('${esc(p.id)}')">Edit</button> <button class="btn ghost sm" onclick="adjustStock('${esc(p.id)}')">Adjust</button>${p.packSize>0&&p.stock>=1?` <button class="btn ghost sm" onclick="openBag('${esc(p.id)}')">Open bag</button>`:''}</td></tr>`;
     }).join('')}</tbody></table>`
     : `<div class="panel">${emptyState('inventory','No products match','Change the search or filters.')}</div>`;
 }
@@ -1979,6 +2027,9 @@ function productForm(p){
     {id:'supplierId', label:'Usual supplier', type:'select', options:[['','—']].concat(suppliers.map(s=>[s.id,s.name])), value:p.supplierId||''},
     {id:'buyPrice', label:'Buying price (KES)', type:'number', min:0, value:p.buyPrice, required:true},
     {id:'sellPrice', label:'Selling price (KES)', type:'number', min:0, value:p.sellPrice, required:true},
+    {id:'packSize', label:'Content of one pack (to also sell loose)', type:'number', min:0, value:p.packSize||'', help:'e.g. 70 for a 70 kg bag. Leave blank if not sold loose.'},
+    {id:'looseUnit', label:'Loose unit', type:'select', options:['Kg','Litre'], value:p.looseUnit||'Kg'},
+    {id:'loosePrice', label:'Price per loose unit (KES)', type:'number', min:0, value:p.loosePrice||''},
     isNew ? {id:'stock', label:'Opening stock', type:'number', min:0, value:0} : null,
     {id:'minStock', label:'Reorder level', type:'number', min:0, value:p.minStock},
     {id:'sku', label:'SKU', value:p.sku, help:isNew?'Leave blank to generate':''},
@@ -1991,7 +2042,9 @@ function productForm(p){
     const list = DB.get('products',[]);
     const clash = list.find(x=>x.id!==p.id && ((v.barcode && x.barcode===v.barcode) || (v.sku && x.sku===v.sku)));
     if(clash) return 'That barcode or SKU already belongs to '+clash.name;
-    const data = {name:v.name, category:v.category, brand:v.brand, unit:v.unit, supplierId:v.supplierId, buyPrice:v.buyPrice, sellPrice:v.sellPrice, minStock:v.minStock||0, vatable:v.vatable};
+    if((v.packSize>0) !== (v.loosePrice>0)) return 'For loose sales enter both the pack content and the price per loose unit';
+    if(!(v.packSize>0) && !isNew && (p.looseStock||0)>0) return 'There is still '+p.looseStock+' '+(p.looseUnit||'Kg')+' loose stock. Sell it before turning loose sales off.';
+    const data = {packSize:v.packSize||0, looseUnit:v.looseUnit, loosePrice:v.loosePrice||0, name:v.name, category:v.category, brand:v.brand, unit:v.unit, supplierId:v.supplierId, buyPrice:v.buyPrice, sellPrice:v.sellPrice, minStock:v.minStock||0, vatable:v.vatable};
     if(isNew){
       const stamp = Date.now(), rec = Object.assign({id:'P'+stamp, sku:v.sku||'SKU'+stamp, barcode:v.barcode||'BC'+stamp, stock:v.stock||0, active:true}, data);
       if(rec.stock>0 && (v.expiry||v.batchNo)) rec.batches = [{no:v.batchNo, expiry:v.expiry, qty:rec.stock, added:ymd()}];
@@ -3122,7 +3175,7 @@ async function pullStock(){
     DB.set('products', products);
     DB.set('stockLog', log.slice(-300));
     if(summary.length) toast('Stock added by owner: '+summary.slice(0,2).join(', ')+(summary.length>2?' …':''));
-    if(currentView==='pos' && document.getElementById('prodGrid')){ posProducts = DB.get('products',[]).filter(p=>p.active); renderProdGrid(); }
+    if(currentView==='pos' && document.getElementById('prodGrid')){ posProducts = sellableProducts().filter(p=>p.active); renderProdGrid(); }
     else if(currentView==='inventory') renderInventory(document.getElementById('main'));
   }catch(e){ /* offline, rules not published, or not signed in: try again on the next cycle */ }
   finally{ stockPulling = false; }
